@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]      # Lets tests import from src/ without path errors
+testpaths = ["tests"]     # Tells pytest where to look first
+addopts = "-v"            # Always run with verbose output
