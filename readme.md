@@ -1,4 +1,4 @@
-# Advent of Code 2026 ⭐
+# Code Advent 2026
 
 Hello! Welcome to my dumping ground for Code Advent 2026! Trying to sharpen up my skills and here is everything involved!
 
