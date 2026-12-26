@@ -37,19 +37,33 @@ def solve_part_one(input_list: list[str]) -> int:
     running_total = 0
 
     for line in input_list:
-        perms = find_all_permeations(line, [])
+        #find all perms for rg??
+            # rgr?
+            # rgo?
+        permeations = []
+        permeations.append(find_all_permeations(line))
 
 
     return lowest_num
 
-def find_all_permeations(barcode: str, perms: list[str]) -> list[str]:
-    if "?" in barcode:
-        barcode =
-        for letter in barcode:
+def find_all_permeations(barcode: str) -> list[str]:
+    permutations = []
+    options = "roygbv"
+    barcode_list = list(barcode)
+    if barcode and "?" in barcode_list:
+        for idx, letter in enumerate(barcode_list):
             if letter == "?":
-                replace_with 
+                for replacement_letter in options:
+                    barcode_list[idx] = replacement_letter
+                    permutations.extend(
+                        find_all_permeations("".join(barcode_list))
+                    ) #extend unpacks a list and adds all values to the end of a list
+                return permutations
     else:
-        return 
+        if barcode:
+            return [barcode]
+        else:
+            return []
 
 def main() -> None:
     input_path = Path(__file__).with_name("input.txt")
