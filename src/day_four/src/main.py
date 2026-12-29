@@ -28,7 +28,6 @@ from pathlib import Path
 
 
 def load_input(path: Path):
-    two_d_list = []
     list_of_lines = path.read_text().splitlines()
     return list_of_lines
 
@@ -36,15 +35,28 @@ def solve_part_one(input_list: list[str]) -> int:
     lowest_num = float("inf")
     running_total = 0
 
+
     for line in input_list:
         #find all perms for rg??
             # rgr?
             # rgo?
-        permeations = []
-        permeations.append(find_all_permeations(line))
+        permeations = find_all_permeations(line)
+        lowest_low = len(line)
+        for perm in permeations:
+            for i in range(1, (len(perm))):
+                #pattern is built from start to i 
+                pattern = perm[:i]
+                #calculate number of repitions that would make up entire string from the length of the pattern
+                repititions = len(perm) // i + 1
 
+                # if the pattern * num of rep is equal to the og string - we found it 
+                if (pattern * repititions)[:len(perm)]== perm:
+                    smallest_length = len(pattern)
+                    if smallest_length < lowest_low:
+                        lowest_low = smallest_length
+        running_total += lowest_low
 
-    return lowest_num
+    return running_total
 
 def find_all_permeations(barcode: str) -> list[str]:
     permutations = []
@@ -64,6 +76,7 @@ def find_all_permeations(barcode: str) -> list[str]:
             return [barcode]
         else:
             return []
+        
 
 def main() -> None:
     input_path = Path(__file__).with_name("input.txt")
