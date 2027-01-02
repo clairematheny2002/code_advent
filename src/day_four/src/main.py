@@ -32,7 +32,6 @@ def load_input(path: Path):
     return list_of_lines
 
 def solve_part_one(input_list: list[str]) -> int:
-    lowest_num = float("inf")
     running_total = 0
 
 
@@ -55,6 +54,30 @@ def solve_part_one(input_list: list[str]) -> int:
                     if smallest_length < lowest_low:
                         lowest_low = smallest_length
         running_total += lowest_low
+
+    return running_total
+
+def solve_part_two(input_list: list[str]) -> int:
+    running_total = 0
+    string = ''
+    for line in input_list:
+        string += line
+
+    permeations = find_all_permeations(string)
+    lowest_low = len(string)
+    for perm in permeations:
+        for i in range(1, (len(perm))):
+            #pattern is built from start to i 
+            pattern = perm[:i]
+            #calculate number of repitions that would make up entire string from the length of the pattern
+            repititions = len(perm) // i + 1
+
+            # if the pattern * num of rep is equal to the og string - we found it 
+            if (pattern * repititions)[:len(perm)]== perm:
+                smallest_length = len(pattern)
+                if smallest_length < lowest_low:
+                    lowest_low = smallest_length
+    running_total += lowest_low
 
     return running_total
 
@@ -81,7 +104,7 @@ def find_all_permeations(barcode: str) -> list[str]:
 def main() -> None:
     input_path = Path(__file__).with_name("input.txt")
     input_list = load_input(input_path)
-    print(solve_part_one(input_list))
+    print(solve_part_two(input_list))
 
 if __name__ == "__main__":
      main()
