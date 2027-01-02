@@ -1,0 +1,52 @@
+# [A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.) So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
+# [*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.
+# [/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.
+# [A->B]: When pressed, replaces all instances of A in the displayed value with B. If the screen currently shows 101, pushing [1->8] would change the value to 808. If the screen currently shows 0, pushing [0->8] would change the value to 8.
+# [oct]: When pressed, replaces the displayed value with the digits of its octal representation. If the screen currently shows 123, pushing [oct] would change the value to 173; pushing [oct] a second time would change the value to 255.
+# [bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
+# Rather than call you every time they want to cook something in the microwave, the Elves would like to know every number that they can reach with at most three button presses (starting from the screen displaying 0).
+
+# For example, suppose the fancy microwave had these buttons:
+
+# [9] [*9] [/2] [1->9] [oct] [bksp]
+# Starting from 0, you could obtain the following numbers with at most three button presses (where each number is followed by an example method to obtain it):
+
+# 0: (no buttons pushed)
+# 1: [9][oct][bksp]
+# 2: [9][/2][/2]
+# 4: [9][/2]
+# 5: [9][oct][/2]
+# 8: [9][*9][bksp]
+# 9: [9]
+# 11: [9][oct]
+# 13: [9][oct][oct]
+# 36: [9][/2][*9]
+# 40: [9][*9][/2]
+# 49: [9][9][/2]
+# 81: [9][*9]
+# 89: [9][*9][1->9]
+# 99: [9][9]
+# 119: [9][oct][9]
+# 121: [9][*9][oct]
+# 143: [9][9][oct]
+# 729: [9][*9][*9]
+# 819: [9][*9][9]
+# 891: [9][9][*9]
+# 999: [9][9][9]
+# The sum of all of these numbers (counting each distinct number only once) is 4268.
+
+# Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?
+
+from pathlib import Path
+
+
+def load_input(path: Path):
+    list_of_lines = path.read_text().splitlines()
+    return list_of_lines
+
+def main() -> None:
+    input_path = Path(__file__).with_name("input.txt")
+    input_list = load_input(input_path)
+
+if __name__ == "__main__":
+     main()
